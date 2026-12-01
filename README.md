@@ -10,15 +10,20 @@ Steam 游戏 [Red List Girls. -Andean Flamingo-](https://store.steampowered.com/
 
 **没有汉化的部分**：画在图片里的文字，包括标题菜单、界面按钮、存读档画面标题、角色登场名字卡、开头的免责声明。这些都是原版美术素材，本补丁既不修改也不附带。
 
-本仓库**不含任何原版文本、图像或声音**。安装时由脚本读取你自己电脑上的游戏文件，先核对是不是原版，再在本地生成汉化后的文件。
+本仓库**不含任何原版文本、图像或声音**。补丁只包含：
+- 中文文本表
+- 加了「简体中文」选项的语言菜单脚本
+
+安装时，脚本会先核对你电脑上的游戏文件是不是原版，再把这两部分替换进去。
 
 ## 安装
 
-1. 安装 [Python](https://www.python.org/downloads/) 3.8 或更新版本，安装时勾选 “Add python.exe to PATH”。
-2. 点本页右上方绿色的 **Code → Download ZIP**，然后解压。
-3. 把解压出来的整个文件夹放进游戏目录，和 `redlistgirls1.exe` 放在同一层。在 Steam 库里右键游戏 → 管理 → 浏览本地文件，就能打开游戏目录。
-4. 双击 `安装中文补丁.bat`，看到“安装完成”就装好了。
-5. 启动游戏，开新游戏时会弹出语言提示：选「更改语言」→「简体中文」。
+不需要额外安装任何软件，用的是 Windows 自带的 PowerShell。
+
+1. 点本页右上方绿色的 **Code → Download ZIP**，然后解压。
+2. 把解压出来的整个文件夹放进游戏目录，和 `redlistgirls1.exe` 放在同一层。在 Steam 库里右键游戏 → 管理 → 浏览本地文件，就能打开游戏目录。
+3. 关闭游戏，双击 `安装中文补丁.bat`，看到绿色的“安装完成”就装好了。如果 Windows 弹出安全警告，选「运行」。
+4. 启动游戏，开新游戏时会弹出语言提示：选「更改语言」→「简体中文」。
 
 安装时会把原版的 `data06000.arc` 和 `data01100.arc` 备份到游戏目录下的 `_zh_backup` 文件夹。
 
@@ -35,13 +40,16 @@ Steam 游戏 [Red List Girls. -Andean Flamingo-](https://store.steampowered.com/
 
 ## 修改译文
 
-- 译文在 `translation/zh/*.txt`，每行格式为 `编号<Tab>译文`。
-- 角色名、选项和系统提示在 `translation/meta.json`。
-- 改完重新双击 `安装中文补丁.bat` 即可生效。
+这一步需要 [Python](https://www.python.org/downloads/) 3.8 或更新版本，只安装补丁的话用不到。
+
+1. 译文在 `translation/zh/*.txt`，每行格式为 `编号<Tab>译文`。角色名、选项和系统提示在 `translation/meta.json`。
+2. 改完后运行 `python tools/make_payload.py <游戏目录>`，重新生成 `payload/`。
+3. 再双击 `安装中文补丁.bat`。
 
 ## 技术说明
 
 - 引擎为 BGI / Ethornell。文本表在 `data06000.arc` 的 `*._bsi`，格式为 UTF-8 的键 → 译文。语言选择脚本在 `data01100.arc`。
+- `install.ps1` 只做三件事：核对原版文件的 SHA-256；把 `payload/` 里的两块数据替换进 arc 并重排偏移；再核对生成结果的 SHA-256（`payload/expected.txt`）。
 - `tools/` 里有以下工具，只用 Python 标准库：
   - ARC20 封包读写
   - DSC 压缩
